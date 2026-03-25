@@ -19,7 +19,6 @@ def create_sale(sale: schemas.SaleCreate, db: Session = Depends(get_db)):
 
     total_price = product.price * sale.quantity
 
-    # 🔥 LIVE STOCK UPDATE
     product.stock -= sale.quantity
 
     new_sale = models.Sale(
